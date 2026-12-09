@@ -37,8 +37,9 @@ function Rotas() {
   )
 }
 
-// Aberto como arquivo (file://) só funciona com rotas por hash
-const Router = window.location.protocol === 'file:' ? HashRouter : BrowserRouter
+// Aberto como arquivo (file://) ou no GitHub Pages (VITE_HASH_ROUTER=1) só funciona com rotas por hash
+const usarHash = window.location.protocol === 'file:' || import.meta.env.VITE_HASH_ROUTER === '1'
+const Router = usarHash ? HashRouter : BrowserRouter
 
 export default function App() {
   return (
